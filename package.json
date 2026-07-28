@@ -11,6 +11,11 @@
   "bin": {
     "highlyreco": "./bin/cli.js"
   },
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
   "scripts": {
     "start": "node bin/cli.js",
     "test": "node --experimental-vm-modules node_modules/.bin/jest",
