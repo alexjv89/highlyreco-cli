@@ -1,6 +1,8 @@
 # Highlyreco CLI (`@highlyreco/cli`)
 
-## Status: IN PROGRESS (~95%)
+## Status: COMPLETE
+
+Published as `@highlyreco/cli@0.1.0` on npm; repo + CI + docs shipped. Per the WIP standard this file can be `git rm`'d — kept as a record.
 
 Standalone command-line client for the highlyreco public API, with multi-profile support. Architecture mirrors `finopsbricks/cli/fob-stm` — yargs command tree, `highlyreco(credentials)` client factory, YAML profile store, `whoami` identity caching — rebranded for highlyreco. Built and verified end-to-end against the live API; remaining work is publishing + a GitHub repo/CI.
 
@@ -46,7 +48,7 @@ highlyreco exposes `/api/v1` with user-level API keys. This CLI drives it — cr
 - [x] **Verified end-to-end against the live API**: add profile → whoami → create/list/get/update/upvote/bookmark/delete reviews → users list/get/reviews. All correct.
 - [x] GitHub repo: github.com/alexjv89/highlyreco-cli (public) + CI (`.github/workflows/ci.yml` runs typecheck + tests on push/PR — passing).
 - [x] CLI docs in the app docs site under `content/docs/cli/` (index/setup/common/reviews/users), linked in `_meta.json` — deployed.
-- [ ] Publish to npm as `@highlyreco/cli` (`npm publish --access public`) — deferred; blocked on `npm login` (stale token in `~/.npmrc`). Tarball pre-flighted clean (`files` whitelist: bin/src/README).
+- [x] Published to npm: `@highlyreco/cli@0.1.0` (public). Tarball whitelisted to bin/src/README (13 kB).
 
 ## Related Files (blueprint source)
 
