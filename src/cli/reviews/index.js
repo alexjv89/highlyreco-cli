@@ -2,7 +2,7 @@
  * Subtree builder for `highlyreco reviews <action>`.
  */
 
-import { safe, paginationOptions } from '../_helpers.js';
+import { safe, paginationOptions, localOptions } from '../_helpers.js';
 import { listReviewsHandler } from './list.js';
 import { getReviewHandler } from './get.js';
 import { createReviewHandler } from './create.js';
@@ -18,7 +18,7 @@ const KINDS = [
 const AUDIENCES = ['public', 'shared', 'private'];
 
 function reviewFieldOptions(yargs) {
-  return yargs
+  return localOptions(yargs)
     .option('body', { describe: 'Your take (why it\'s worth attention)', type: 'string' })
     .option('link', { describe: 'Canonical http(s) URL for the thing', type: 'string' })
     .option('kind', { describe: 'What kind of thing', type: 'string', choices: KINDS })
@@ -47,8 +47,7 @@ export function buildReviewsSubcommands(yargs) {
       'get <id>',
       'Show a single review',
       (y) =>
-        y
-          .positional('id', { describe: 'Review id', type: 'string' })
+        localOptions(y.positional('id', { describe: 'Review id', type: 'string' }))
           .option('json', { describe: 'Output raw JSON', type: 'boolean' }),
       safe(getReviewHandler),
     )
@@ -56,8 +55,7 @@ export function buildReviewsSubcommands(yargs) {
       'create <subject>',
       'Create a review',
       (y) =>
-        reviewFieldOptions(y)
-          .positional('subject', { describe: 'What you\'re reviewing', type: 'string' })
+        reviewFieldOptions(y.positional('subject', { describe: 'What you\'re reviewing', type: 'string' }))
           .demandOption('body', 'Provide --body (your take)'),
       safe(createReviewHandler),
     )
@@ -65,8 +63,7 @@ export function buildReviewsSubcommands(yargs) {
       'update <id>',
       'Update a review you authored (only passed flags change)',
       (y) =>
-        reviewFieldOptions(y)
-          .positional('id', { describe: 'Review id', type: 'string' })
+        reviewFieldOptions(y.positional('id', { describe: 'Review id', type: 'string' }))
           .option('subject', { describe: 'What you\'re reviewing', type: 'string' }),
       safe(updateReviewHandler),
     )
@@ -74,8 +71,7 @@ export function buildReviewsSubcommands(yargs) {
       'delete <id>',
       'Delete a review you authored',
       (y) =>
-        y
-          .positional('id', { describe: 'Review id', type: 'string' })
+        localOptions(y.positional('id', { describe: 'Review id', type: 'string' }))
           .option('yes', { describe: 'Skip confirmation', type: 'boolean', alias: 'y' }),
       safe(deleteReviewHandler),
     )
@@ -83,8 +79,7 @@ export function buildReviewsSubcommands(yargs) {
       'upvote <id>',
       'Upvote a review (--remove to undo)',
       (y) =>
-        y
-          .positional('id', { describe: 'Review id', type: 'string' })
+        localOptions(y.positional('id', { describe: 'Review id', type: 'string' }))
           .option('remove', { describe: 'Remove your upvote instead', type: 'boolean' })
           .option('json', { describe: 'Output raw JSON', type: 'boolean' }),
       safe(upvoteReviewHandler),
@@ -93,8 +88,7 @@ export function buildReviewsSubcommands(yargs) {
       'bookmark <id>',
       'Bookmark a review privately (--remove to undo)',
       (y) =>
-        y
-          .positional('id', { describe: 'Review id', type: 'string' })
+        localOptions(y.positional('id', { describe: 'Review id', type: 'string' }))
           .option('remove', { describe: 'Remove your bookmark instead', type: 'boolean' })
           .option('json', { describe: 'Output raw JSON', type: 'boolean' }),
       safe(bookmarkReviewHandler),

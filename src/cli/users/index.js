@@ -2,7 +2,7 @@
  * Subtree builder for `highlyreco users <action>`.
  */
 
-import { safe, paginationOptions } from '../_helpers.js';
+import { safe, paginationOptions, localOptions } from '../_helpers.js';
 import { listUsersHandler } from './list.js';
 import { getUserHandler } from './get.js';
 import { userReviewsHandler } from './reviews.js';
@@ -20,8 +20,7 @@ export function buildUsersSubcommands(yargs) {
       'get <username>',
       'Show a user by username',
       (y) =>
-        y
-          .positional('username', { describe: 'Username', type: 'string' })
+        localOptions(y.positional('username', { describe: 'Username', type: 'string' }))
           .option('json', { describe: 'Output raw JSON', type: 'boolean' }),
       safe(getUserHandler),
     )
@@ -29,7 +28,7 @@ export function buildUsersSubcommands(yargs) {
       'reviews <username>',
       "List a user's reviews visible to you",
       (y) =>
-        paginationOptions(y).positional('username', { describe: 'Username', type: 'string' }),
+        paginationOptions(y.positional('username', { describe: 'Username', type: 'string' })),
       safe(userReviewsHandler),
     )
     .demandCommand(1, 'Specify an action: list, get, reviews');
